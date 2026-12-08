@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-
+import { QueryProvider } from "./QueryProvider";
 import { ThemeProvider } from "./ThemeProvider";
 import { DirectionProvider } from "./DirectionProvider";
 import { LanguageProvider } from "./LanguageProvider";
@@ -13,15 +13,17 @@ export function AppProviders({
   children,
 }: AppProvidersProps) {
   return (
-    <ThemeProvider>
-      <DirectionProvider>
-        <LanguageProvider>
-          <ToastContainer>
-            {children}
-          </ToastContainer>
-        </LanguageProvider>
-      </DirectionProvider>
-    </ThemeProvider>
+    <QueryProvider>
+      <ThemeProvider>
+        <DirectionProvider>
+          <LanguageProvider>
+            <ToastContainer>
+              {children}
+            </ToastContainer>
+          </LanguageProvider>
+        </DirectionProvider>
+      </ThemeProvider>
+    </QueryProvider>
   );
 }
 

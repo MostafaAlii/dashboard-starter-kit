@@ -47,7 +47,7 @@ const envSchema = z.object({
   // API
   // ======================================
 
-  VITE_API_URL: z.string().url().default("http://localhost:3000/api"),
+  VITE_API_URL: z.string().url().default("http://127.0.0.1:8000/api"),
 
   VITE_API_TIMEOUT: z.coerce.number().default(30000),
 
