@@ -1,5 +1,6 @@
-
 import { useState } from "react";
+import axios from "axios";
+import type { ApiErrorPayload } from "../../../core/api";
 import { Navigate, useParams } from "react-router-dom";
 
 import { useLanguage } from "../../../core/providers/LanguageProvider";
@@ -38,20 +39,37 @@ const LoginPage = () => {
         email: values.email,
         password: values.password,
       });
+    
     } catch (error) {
+      let errorMessage = isRTL
+        ? "حدث خطأ أثناء تسجيل الدخول، حاول مرة أخرى."
+        : "An error occurred during login. Please try again.";
+
+      if (axios.isAxiosError<ApiErrorPayload>(error)) {
+        const response = error.response?.data;
+
+        // Prefer field validation messages over the general message.
+        const validationMessages = Object.values(
+          response?.errors ?? {}
+        ).flat();
+
+        errorMessage =
+          validationMessages[0] ||
+          response?.message ||
+          errorMessage;
+      } else if (error instanceof Error) {
+        errorMessage = error.message;
+      }
+
       toast.toast({
         title: isRTL ? "فشل تسجيل الدخول" : "Login failed",
-        message:
-          error instanceof Error
-            ? error.message
-            : isRTL
-              ? "تأكد من بيانات الدخول وحاول مرة أخرى"
-              : "Please check your credentials and try again.",
+        message: errorMessage,
         variant: "error",
       });
     } finally {
       setIsLoading(false);
     }
+
   };
 
   return (

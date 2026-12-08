@@ -30,6 +30,7 @@ export interface ApiValidationErrors {
 }
 
 export interface ApiErrorPayload {
+  status?: boolean;
   message: string;
-  errors?: ApiValidationErrors;
+  errors?: ApiValidationErrors | null;
 }
