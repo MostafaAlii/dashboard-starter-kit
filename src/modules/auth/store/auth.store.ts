@@ -15,6 +15,7 @@ interface AuthState {
   setUser: (user: AuthUser | null) => void;
   setLockStatus: (status: LockStatus) => void;
   clearSession: () => void;
+  updateSession: (session: AuthSession) => void;
 }
 
 const initialSession = authStorage.get();
@@ -45,6 +46,11 @@ export const useAuthStore = create<AuthState>((set) => ({
       isLocked: status.locked,
       lockTimer: status.timer,
     }),
+
+  updateSession: (session) => {
+    authStorage.set(session);
+    set({ session, isAuthenticated: true });
+  },
 
   clearSession: () => {
     authStorage.clear();

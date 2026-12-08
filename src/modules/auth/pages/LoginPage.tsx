@@ -1,77 +1,73 @@
-/*
- * ========================================
- * LOGIN PAGE
- * ========================================
- */
 
-import { Link } from 'react-router-dom';
-import { useLanguage } from '../../../core/providers/LanguageProvider';
-import AuthBackground from '../components/AuthBackground';
-import AuthCard from '../components/AuthCard';
-import LoginForm from '../components/LoginForm';
+import { useState } from "react";
+import { Navigate, useParams } from "react-router-dom";
+
+import { useLanguage } from "../../../core/providers/LanguageProvider";
+import { useToast } from "../../../core/components/ui/Toast";
+
+import AuthBackground from "../components/AuthBackground";
+import AuthCard from "../components/AuthCard";
+import LoginForm from "../components/LoginForm";
+
+import { isAuthGuard } from "../config/auth-guards";
+import { useAuth } from "../hooks/useAuth";
 
 const LoginPage = () => {
   const { direction } = useLanguage();
-  const isRTL = direction === 'rtl';
+  const { guard } = useParams();
+
+  const { login } = useAuth();
+  const toast = useToast();
+
+  const [isLoading, setIsLoading] = useState(false);
+
+  if (!guard || !isAuthGuard(guard)) {
+    return <Navigate to="/auth/admin/login" replace />;
+  }
+
+  const isRTL = direction === "rtl";
+
+  const handleLogin = async (values: {
+    email: string;
+    password: string;
+  }) => {
+    try {
+      setIsLoading(true);
+
+      await login(guard, {
+        email: values.email,
+        password: values.password,
+      });
+    } catch (error) {
+      toast.toast({
+        title: isRTL ? "فشل تسجيل الدخول" : "Login failed",
+        message:
+          error instanceof Error
+            ? error.message
+            : isRTL
+              ? "تأكد من بيانات الدخول وحاول مرة أخرى"
+              : "Please check your credentials and try again.",
+        variant: "error",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <AuthBackground>
       <AuthCard
-        title={isRTL ? 'مرحباً بعودتك! 👋' : 'Welcome back! 👋'}
-        subtitle={isRTL ? 'سجل الدخول إلى حسابك' : 'Log in to your account'}
+        title={isRTL ? "مرحباً بعودتك! 👋" : "Welcome back! 👋"}
+        subtitle={
+          isRTL
+            ? "سجل الدخول إلى حسابك"
+            : "Log in to your account"
+        }
       >
-        <LoginForm />
-
-        {/* ===== Extra Links ===== */}
-        <div
-          style={{
-            marginTop: '1.5rem',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: '0.75rem',
-            fontSize: 'var(--font-size-sm, 14px)',
-          }}
-        >
-          <Link
-            to="/auth/forgot-password"
-            style={{
-              color: 'var(--color-primary, #3b82f6)',
-              textDecoration: 'none',
-              transition: 'color 0.2s ease',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = 'var(--color-primary-hover, #2563eb)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = 'var(--color-primary, #3b82f6)';
-            }}
-          >
-            {isRTL ? 'نسيت كلمة المرور؟' : 'Forgot password?'}
-          </Link>
-
-          <Link
-            to="/auth/lock-screen"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.25rem',
-              color: 'var(--color-text-secondary, #475569)',
-              textDecoration: 'none',
-              transition: 'color 0.2s ease',
-              fontSize: 'var(--font-size-xs, 12px)',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = 'var(--color-text, #0f172a)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = 'var(--color-text-secondary, #475569)';
-            }}
-          >
-            <span>🔒</span>
-            {isRTL ? 'قفل الشاشة' : 'Lock Screen'}
-          </Link>
-        </div>
+        <LoginForm
+          onSubmit={handleLogin}
+          isLoading={isLoading}
+        />
       </AuthCard>
     </AuthBackground>
   );

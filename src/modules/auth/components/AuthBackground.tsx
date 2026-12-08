@@ -49,7 +49,6 @@ const AuthBackground = ({ children }: AuthBackgroundProps) => {
         direction: isRTL ? 'rtl' : 'ltr',
         width: '100vw',
         height: '100vh',
-        height: '100dvh',
       }}
     >
       {/* ===== Geometric Shapes Background ===== */}

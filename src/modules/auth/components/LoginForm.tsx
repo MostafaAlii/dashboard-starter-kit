@@ -8,7 +8,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from "react-router-dom";
 import { useLanguage } from '../../../core/providers/LanguageProvider';
 import { useToast } from '../../../core/components/ui/Toast';
 import {
@@ -21,13 +21,11 @@ import {
 } from '../../../core/components/forms';
 import { Input } from '../../../core/components/ui/Input';
 import { Button } from '../../../core/components/ui/Button';
-import { Checkbox } from '../../../core/components/ui/Input';
 import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
-
+const { guard } = useParams();
 const loginSchema = z.object({
   email: z.string().email('Invalid email address'),
   password: z.string().min(6, 'Password must be at least 6 characters'),
-  remember: z.boolean().optional(),
 });
 
 type LoginFormValues = z.infer<typeof loginSchema>;
@@ -48,7 +46,6 @@ const LoginForm = ({ onSubmit, isLoading = false }: LoginFormProps) => {
     defaultValues: {
       email: '',
       password: '',
-      remember: false,
     },
   });
 
@@ -128,20 +125,6 @@ const LoginForm = ({ onSubmit, isLoading = false }: LoginFormProps) => {
           gap: '0.5rem',
         }}
       >
-        <FormField name="remember">
-          <FormItem>
-            <FormControl>
-              <Checkbox
-                label={isRTL ? 'تذكرني' : 'Remember me'}
-                style={{
-                  fontSize: 'var(--font-size-sm, 14px)',
-                  color: 'var(--color-text-secondary, #475569)',
-                }}
-              />
-            </FormControl>
-            <FormMessage />
-          </FormItem>
-        </FormField>
 
         <Link
           to="/auth/forgot-password"
