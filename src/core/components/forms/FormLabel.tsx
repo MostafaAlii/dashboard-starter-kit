@@ -4,7 +4,7 @@
  * ========================================
  */
 
-import { forwardRef, LabelHTMLAttributes } from 'react';
+import { forwardRef } from 'react';
 import { useLanguage } from '../../providers/LanguageProvider';
 import { useFormField } from './FormField';
 import { useFormItem } from './FormItem';

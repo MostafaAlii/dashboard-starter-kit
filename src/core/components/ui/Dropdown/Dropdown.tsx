@@ -28,12 +28,12 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+    type ReactElement,
 } from "react";
 
 import { createPortal } from "react-dom";
 
 import type {
-  DropdownPosition,
   DropdownProps,
 } from "./types";
 

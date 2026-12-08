@@ -6,7 +6,6 @@
 
 import { forwardRef } from 'react';
 import { useLanguage } from '../../providers/LanguageProvider';
-import { useFormField } from './FormField';
 import type { FormDescriptionProps } from './types';
 
 export const FormDescription = forwardRef<HTMLDivElement, FormDescriptionProps>(

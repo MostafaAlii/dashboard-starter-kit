@@ -4,7 +4,7 @@
  * ========================================
  */
 
-import { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 export type AvatarShape = "circle" | "square" | "rounded";
@@ -27,6 +27,8 @@ export interface AvatarProps {
   className?: string;
   /** Children (for custom content) */
   children?: ReactNode;
+
+  style?: CSSProperties;
   /** Click handler */
   onClick?: () => void;
 }

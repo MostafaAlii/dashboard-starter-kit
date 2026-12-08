@@ -2,13 +2,17 @@ import axios from "axios";
 import type { ApiValidationErrors } from "./api.types";
 
 export class ApiError extends Error {
-  constructor(
-    message: string,
-    public readonly status?: number,
-    public readonly errors?: ApiValidationErrors,
-  ) {
+  readonly status: number | undefined;
+  readonly errors: ApiValidationErrors | undefined;
+
+  constructor(message: string, status?: number, errors?: ApiValidationErrors) {
     super(message);
+
     this.name = "ApiError";
+    this.status = status;
+    this.errors = errors;
+
+    Object.setPrototypeOf(this, new.target.prototype);
   }
 }
 

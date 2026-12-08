@@ -46,6 +46,7 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
       status = 'none',
       className = '',
       children,
+      style,
       onClick,
       ...props
     },
@@ -81,6 +82,7 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
           cursor: onClick ? 'pointer' : 'default',
           overflow: 'hidden',
           userSelect: 'none',
+          ...style,
         }}
         className={className}
         onClick={onClick}

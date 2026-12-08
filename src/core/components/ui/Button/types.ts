@@ -4,7 +4,7 @@
  * ========================================
  */
 
-import { ReactNode, ButtonHTMLAttributes } from "react";
+import type { ReactNode, ButtonHTMLAttributes } from "react";
 
 export type ButtonVariant =
   | "primary"

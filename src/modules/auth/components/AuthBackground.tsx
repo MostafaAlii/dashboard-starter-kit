@@ -4,7 +4,7 @@
  * ========================================
  */
 
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useLanguage } from '../../../core/providers/LanguageProvider';
 import { useTheme } from '../../../core/providers/ThemeProvider';
 

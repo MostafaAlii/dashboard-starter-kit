@@ -4,7 +4,8 @@
  * ========================================
  */
 
-import { useState, forwardRef, ImgHTMLAttributes } from 'react';
+import { useState, forwardRef } from "react";
+import type { ImgHTMLAttributes } from "react";
 
 interface AvatarImageProps extends ImgHTMLAttributes<HTMLImageElement> {
   onError?: () => void;

@@ -5,7 +5,7 @@
  */
 
 import { forwardRef, Fragment } from 'react';
-import { ChevronRight, ChevronLeft, Home } from 'lucide-react';
+import { ChevronRight, ChevronLeft } from 'lucide-react';
 import { useLanguage } from '../../../providers/LanguageProvider';
 import type { BreadcrumbsProps } from './types';
 

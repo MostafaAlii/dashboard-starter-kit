@@ -4,7 +4,7 @@
  * ========================================
  */
 
-import {
+import type {
   ReactNode,
   InputHTMLAttributes,
   TextareaHTMLAttributes,
@@ -15,7 +15,11 @@ export type InputSize = "sm" | "md" | "lg";
 export type InputVariant = "default" | "filled" | "outline";
 export type InputState = "default" | "error" | "success" | "warning";
 
-export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+
+export interface InputProps extends Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  "size"
+> {
   label?: string;
   error?: string;
   success?: string;
@@ -31,7 +35,10 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   containerClassName?: string;
 }
 
-export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+export interface TextareaProps extends Omit<
+  TextareaHTMLAttributes<HTMLTextAreaElement>,
+  "size"
+> {
   label?: string;
   error?: string;
   success?: string;
@@ -46,7 +53,10 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
   rows?: number;
 }
 
-export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
+export interface SelectProps extends Omit<
+  SelectHTMLAttributes<HTMLSelectElement>,
+  "size"
+> {
   label?: string;
   error?: string;
   success?: string;
@@ -62,7 +72,10 @@ export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   containerClassName?: string;
 }
 
-export interface CheckboxProps extends InputHTMLAttributes<HTMLInputElement> {
+export interface CheckboxProps extends Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  "size"
+> {
   label?: string;
   error?: string;
   hint?: string;
@@ -72,7 +85,10 @@ export interface CheckboxProps extends InputHTMLAttributes<HTMLInputElement> {
   containerClassName?: string;
 }
 
-export interface RadioProps extends InputHTMLAttributes<HTMLInputElement> {
+export interface RadioProps extends Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  "size"
+> {
   label?: string;
   error?: string;
   hint?: string;
@@ -81,6 +97,21 @@ export interface RadioProps extends InputHTMLAttributes<HTMLInputElement> {
   className?: string;
   containerClassName?: string;
 }
+
+export interface SwitchProps extends Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  "size"
+> {
+  label?: string;
+  error?: string;
+  hint?: string;
+  size?: "sm" | "md" | "lg";
+  state?: InputState;
+  className?: string;
+  containerClassName?: string;
+  thumbIcon?: ReactNode;
+}
+
 
 export interface RadioGroupProps {
   name: string;
@@ -93,15 +124,4 @@ export interface RadioGroupProps {
   hint?: string;
   orientation?: "horizontal" | "vertical";
   className?: string;
-}
-
-export interface SwitchProps extends InputHTMLAttributes<HTMLInputElement> {
-  label?: string;
-  error?: string;
-  hint?: string;
-  size?: "sm" | "md" | "lg";
-  state?: InputState;
-  className?: string;
-  containerClassName?: string;
-  thumbIcon?: ReactNode;
 }

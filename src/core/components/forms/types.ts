@@ -1,12 +1,7 @@
-/*
- * ========================================
- * FORMS TYPES
- * ========================================
- */
-
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { FieldValues, UseFormReturn } from "react-hook-form";
 import type { ZodSchema } from "zod";
+
 export type FieldPath<TFieldValues extends FieldValues> = keyof TFieldValues &
   string;
 

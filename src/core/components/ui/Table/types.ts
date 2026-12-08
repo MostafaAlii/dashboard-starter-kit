@@ -4,7 +4,7 @@
  * ========================================
  */
 
-import {
+import type {
   ReactNode,
   HTMLAttributes,
   TdHTMLAttributes,

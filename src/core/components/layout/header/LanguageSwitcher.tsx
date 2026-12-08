@@ -37,13 +37,13 @@ const LanguageSwitcher = ({
 
   const isRTL = direction === 'rtl';
 
-  const getLanguageLabel = (lang: Language) => {
-    return isRTL ? lang.nativeName : lang.name;
-  };
+  const getLanguageLabel = (lang: Language) =>
+  showNativeName ? lang.nativeName : lang.name;
 
-  const getTriggerLabel = () => {
-    return isRTL ? currentLanguage.nativeName : currentLanguage.name;
-  };
+const getTriggerLabel = () =>
+  showNativeName
+    ? currentLanguage.nativeName
+    : currentLanguage.name;
 
   return (
     <Dropdown

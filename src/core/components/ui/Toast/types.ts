@@ -4,7 +4,7 @@
  * ========================================
  */
 
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 export type ToastVariant = "success" | "warning" | "error" | "info";
 
