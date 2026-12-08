@@ -31,10 +31,16 @@ const isAuthEndpoint = (url?: string) =>
   /\/(login|refresh|forgot-password|reset-password)$/.test(url ?? "");
 
 const clearAuthSession = () => {
+  const session = authStorage.get();
+
   useAuthStore.getState().clearSession();
 
   if (typeof window !== "undefined") {
-    window.location.assign("/auth/login");
+    const loginPath = session
+      ? `/auth/${session.guard}/login`
+      : "/auth/admin/login";
+
+    window.location.replace(loginPath);
   }
 };
 

@@ -24,7 +24,7 @@ import { Avatar } from "../../ui/Avatar";
 
 import { useLanguage } from "../../../providers/LanguageProvider";
 import { useState } from "react";
-
+import { useAuth } from "../../../../modules/auth/hooks/useAuth";
 interface UserMenuProps {
   name?: string;
   email?: string;
@@ -40,10 +40,6 @@ interface UserMenuProps {
 }
 
 const UserMenu = ({
-  name = "Admin User",
-  email = "admin@example.com",
-  role = "Administrator",
-  initials = "MA",
   avatar = null,
 
   onProfile,
@@ -54,9 +50,30 @@ const UserMenu = ({
 }: UserMenuProps) => {
   const { direction } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
-
   const isRTL = direction === 'rtl';
+const { user, logout } = useAuth();
 
+const displayName = user?.name ?? "";
+const displayEmail = user?.email ?? "";
+
+// Company name will be displayed as the role.
+const displayRole = user?.company?.name ?? "";
+
+// First two letters of the user's name.
+const displayInitials = displayName.trim().slice(0, 2).toUpperCase();
+const handleLogout = async () => {
+  if (onLogout) {
+    onLogout();
+    return;
+  }
+
+  try {
+    await logout();
+  } catch {
+    // Local session is cleared and navigation happens
+    // inside the logout hook's finally block.
+  }
+};
   return (
     <Dropdown
       trigger={
@@ -90,8 +107,8 @@ const UserMenu = ({
           {/* ===== الصورة ===== */}
           <Avatar
             src={avatar || undefined}
-            alt={name}
-            fallback={initials}
+            alt={displayName}
+            fallback={displayInitials}
             size="md"
             status="online"
           />
@@ -117,7 +134,7 @@ const UserMenu = ({
                 textOverflow: "ellipsis",
               }}
             >
-              {name}
+              {displayName}
             </span>
 
             <span
@@ -131,7 +148,7 @@ const UserMenu = ({
                 textOverflow: "ellipsis",
               }}
             >
-              {role}
+              {displayRole}
             </span>
           </div>
 
@@ -170,8 +187,8 @@ const UserMenu = ({
         >
           <Avatar
             src={avatar || undefined}
-            alt={name}
-            fallback={initials}
+            alt={displayName}
+            fallback={displayInitials}
             size="lg"
             status="online"
           />
@@ -193,7 +210,7 @@ const UserMenu = ({
                 textOverflow: "ellipsis",
               }}
             >
-              {name}
+              {displayName}
             </div>
 
             <div
@@ -206,7 +223,7 @@ const UserMenu = ({
                 textOverflow: "ellipsis",
               }}
             >
-              {email}
+              {displayEmail}
             </div>
 
             <span
@@ -223,7 +240,7 @@ const UserMenu = ({
                 letterSpacing: "0.05em",
               }}
             >
-              {role}
+              {displayRole}
             </span>
           </div>
         </div>
@@ -256,7 +273,11 @@ const UserMenu = ({
 
       <DropdownSeparator />
 
-      <DropdownItem icon={<LogOut size={18} />} danger onClick={onLogout}>
+      <DropdownItem
+        icon={<LogOut size={18} />}
+        danger
+        onClick={handleLogout}
+      >
         Logout
       </DropdownItem>
     </Dropdown>

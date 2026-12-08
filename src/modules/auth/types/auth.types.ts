@@ -4,6 +4,11 @@ export interface AuthUser {
   id: number | string;
   name?: string;
   email?: string;
+  company?: {
+    id?: number | string;
+    uuid?: string;
+    name?: string;
+  } | null;
   [key: string]: unknown;
 }
 

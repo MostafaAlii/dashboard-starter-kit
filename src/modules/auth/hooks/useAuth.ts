@@ -48,6 +48,10 @@ export function useAuth() {
   const logout = useCallback(async () => {
     const currentSession = useAuthStore.getState().session;
 
+    const loginPath = currentSession
+      ? `/auth/${currentSession.guard}/login`
+      : "/auth/admin/login";
+
     try {
       if (currentSession) {
         await authService.logout(currentSession.guard);
@@ -55,12 +59,9 @@ export function useAuth() {
     } finally {
       clearSession();
 
-      navigate(
-        currentSession ? `/auth/${currentSession.guard}/login` : "/auth/login",
-        { replace: true },
-      );
+      window.location.replace(loginPath);
     }
-  }, [clearSession, navigate]);
+  }, [clearSession]);
 
   const fetchUser = useCallback(async () => {
     const currentSession = useAuthStore.getState().session;
